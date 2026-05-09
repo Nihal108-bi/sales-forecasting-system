@@ -1,0 +1,30 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.12
+
+# Data
+pandas==2.2.3
+numpy==1.26.4
+openpyxl==3.1.5
+holidays==0.57
+
+# Models
+statsmodels==0.14.4
+prophet==1.1.6
+xgboost==2.1.1
+scikit-learn==1.5.2
+
+# Deep learning  (CPU build keeps Docker image small)
+tensorflow-cpu==2.17.0
+
+# Utilities
+joblib==1.4.2
+loguru==0.7.2
+python-dotenv==1.0.1
+pyarrow
+
+# Testing
+pytest==8.3.3
+httpx==0.27.2

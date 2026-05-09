@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --cream: #F5F0E8;
+  --cream-100: #EDE6DA;
+  --ink: #1A1714;
+  --tangerine: #E85D2C;
+  --grain-opacity: 0.025;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Subtle paper-grain background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Display serif for headlines */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: 'ss01', 'ss02';
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: 'zero', 'cv11';
+}
+
+/* Editorial number style — big, tabular */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline borders, the terminal feel */
+.hairline {
+  border-color: rgba(26, 23, 20, 0.15);
+}
+
+.hairline-thick {
+  border-color: rgba(26, 23, 20, 0.3);
+}
+
+/* Recharts overrides for the editorial look */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(26, 23, 20, 0.08) !important;
+}
+
+.recharts-cartesian-axis-line {
+  stroke: rgba(26, 23, 20, 0.3) !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: rgba(26, 23, 20, 0.55) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+/* Ticker-tape animation for the marquee */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+
+/* Selection */
+::selection {
+  background: var(--tangerine);
+  color: var(--cream);
+}
+
+/* Scrollbar — subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: rgba(26,23,20,0.2); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: rgba(26,23,20,0.4); }
